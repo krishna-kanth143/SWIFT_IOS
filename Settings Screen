@@ -1,0 +1,24 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var notifications = true
+    @State private var darkMode = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Preferences") {
+                    Toggle("Notifications", isOn: $notifications)
+                    Toggle("Dark Mode", isOn: $darkMode)
+                }
+
+                Section("Account") {
+                    Label("My Profile", systemImage: "person")
+                    Label("Privacy", systemImage: "lock")
+                    Label("Help", systemImage: "questionmark.circle")
+                }
+            }
+            .navigationTitle("Settings")
+        }
+    }
+}
